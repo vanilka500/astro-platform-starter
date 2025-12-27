@@ -1,0 +1,13 @@
+---
+import MusicLayout from '../../layouts/MusicLayout.astro';
+import HistoryView from '../../components/music/HistoryView';
+---
+
+<MusicLayout title="History - Gemini Music">
+  <div class="mb-8">
+     <h1 class="text-4xl font-bold mb-2">Listening History</h1>
+     <p class="text-zinc-400">Tracks you've played recently.</p>
+  </div>
+
+  <HistoryView client:load />
+</MusicLayout>

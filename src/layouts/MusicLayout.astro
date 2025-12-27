@@ -1,0 +1,47 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import Player from '../components/music/Player';
+import Sidebar from '../components/music/Sidebar';
+import '../styles/globals.css';
+import '@fontsource-variable/inter/wght.css';
+
+interface Props {
+  title?: string;
+}
+
+const { title = "Gemini Music" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+    <ClientRouter />
+  </head>
+  <body class="bg-black text-white antialiased overflow-hidden">
+    <div class="flex h-screen w-screen overflow-hidden">
+      
+      {/* Sidebar - Not persisted so it updates active state on nav */}
+      <aside class="flex-shrink-0 h-full">
+        <Sidebar client:load />
+      </aside>
+
+      {/* Main Content Area */}
+      <main class="flex-1 flex flex-col h-full min-w-0 bg-zinc-950 relative">
+        {/* Scrollable content area */}
+        <div class="flex-1 overflow-y-auto p-8" transition:animate="fade">
+            <slot />
+        </div>
+        
+        {/* Player - Persisted to keep state/audio playing */}
+        <div class="flex-shrink-0 w-full" transition:persist>
+            <Player client:load />
+        </div>
+      </main>
+
+    </div>
+  </body>
+</html>
